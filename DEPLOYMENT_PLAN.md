@@ -26,7 +26,7 @@
 | Entorno | Frontend URL | Backend URL | Rama git | Deploy |
 |---|---|---|---|---|
 | Local | localhost:5173 / file | localhost:3000 | cualquier | manual |
-| Staging | staging.miradordelbosque.com (o preview URL) | api-staging.miradordelbosque.com | `develop` | automático en push |
+| Staging | staging.miradordelbosque.com (o preview URL) | api-staging.miradordelbosque.com | `staging` | automático en push |
 | Producción | miradordelbosque.com | api.miradordelbosque.com | `main` (tag) | manual con aprobación |
 
 ## 3. Variables de entorno
@@ -115,7 +115,18 @@ Ver `CHECKLIST_PUBLICACION.md`.
 - Sin CI de tests de backend aún (añadir cuando existan tests).
 - Backups de DB: cron diario de copia del archivo SQLite al storage del host o S3.
 
-## 8. Backups
+## 9. Reconciliación con supuestos del Gestor de Proyectos (ejemplo)
+
+El Gestor de Proyectos indicó usar los supuestos del backlog de ejemplo (React/Next.js, PostgreSQL, Vercel + proveedor gestionado, ramas main/staging). El proyecto real (cabaña) difiere:
+
+| Supuesto (ejemplo) | Realidad (cabaña) | Decisión |
+|---|---|---|
+| Frontend React/Next.js | Sitio estático HTML/CSS/JS | Mantener estático; migrar a Next.js solo si se requiere SSR/SSG |
+| BD PostgreSQL | SQLite (better-sqlite3) | Mantener SQLite en host con disco; migrar a Postgres si escala o se usa serverless |
+| Ramas main/staging | Adoptado (main/staging) | Alineado con la convención del PM |
+
+Estos supuestos se marcan como ejemplo hasta confirmación del cliente (GestorProyectos).
+
 
 - Diario: copia de `reservas.db` a storage externo (S3/R2) con retención 30 días.
 - Antes de cada deploy de producción: snapshot manual.
