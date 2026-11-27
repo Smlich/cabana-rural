@@ -1,0 +1,137 @@
+---
+const apiUrl = import.meta.env.PUBLIC_API_URL || 'http://localhost:3000';
+---
+<section id="booking" class="section">
+  <div class="container">
+    <h2 class="section__title">Reservar tu escapada</h2>
+    <p class="section__lead">Completa el formulario y te contactamos para confirmar disponibilidad.</p>
+    <form class="booking-form" id="bookingForm" novalidate data-api={apiUrl}>
+      <div class="booking-form__row">
+        <div class="field">
+          <label for="bf-name">Nombre completo *</label>
+          <input id="bf-name" name="name" type="text" required />
+          <span class="field__err" id="bf-err-name"></span>
+        </div>
+        <div class="field">
+          <label for="bf-email">Correo electrónico *</label>
+          <input id="bf-email" name="email" type="email" required />
+          <span class="field__err" id="bf-err-email"></span>
+        </div>
+      </div>
+      <div class="booking-form__row">
+        <div class="field">
+          <label for="bf-guests">Huéspedes *</label>
+          <select id="bf-guests" name="guests" required>
+            <option value="">Seleccionar</option>
+            <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+          </select>
+          <span class="field__err" id="bf-err-guests"></span>
+        </div>
+        <div class="field">
+          <label for="bf-phone">Teléfono</label>
+          <input id="bf-phone" name="phone" type="tel" />
+          <span class="field__err" id="bf-err-phone"></span>
+        </div>
+      </div>
+      <div class="booking-form__row">
+        <div class="field">
+          <label for="bf-checkin">Check-in *</label>
+          <input id="bf-checkin" name="checkin" type="date" required />
+          <span class="field__err" id="bf-err-checkin"></span>
+        </div>
+        <div class="field">
+          <label for="bf-checkout">Check-out *</label>
+          <input id="bf-checkout" name="checkout" type="date" required />
+          <span class="field__err" id="bf-err-checkout"></span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="bf-message">Mensaje (opcional)</label>
+        <textarea id="bf-message" name="message" rows="4"></textarea>
+      </div>
+      <button type="submit" class="btn btn--primary" id="bf-submit">Enviar solicitud</button>
+      <div class="booking-form__success" id="bf-success" role="status" aria-live="polite">¡Gracias! Recibimos tu solicitud.</div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .booking-form { max-width: 720px; display: grid; gap: var(--space-4); }
+  .booking-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .field { display: flex; flex-direction: column; gap: var(--space-2); }
+  .field label { font-weight: 600; font-size: var(--text-sm); }
+  .field input, .field select, .field textarea {
+    padding: 10px 14px; border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm); font: inherit; background: var(--color-surface);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(139,69,19,.15);
+  }
+  .field__err { color: var(--color-error); font-size: var(--text-xs); min-height: 1em; }
+  .booking-form__success { display: none; padding: var(--space-4); background: #e7f3e7; border: 1px solid #b7d9b7; border-radius: var(--radius-md); color: #2a5a2a; }
+  .booking-form__success.show { display: block; }
+  @media (max-width: 639px) { .booking-form__row { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const form = document.getElementById('bookingForm');
+  const submit = document.getElementById('bf-submit');
+  const success = document.getElementById('bf-success');
+  const apiBase = form.dataset.api;
+  const today = new Date().toISOString().split('T')[0];
+  const ci = document.getElementById('bf-checkin');
+  const co = document.getElementById('bf-checkout');
+  if (ci) ci.min = today; if (co) co.min = today;
+
+  function setErr(id, msg) {
+    const el = document.getElementById('bf-err-' + id);
+    if (el) el.textContent = msg;
+  }
+  function validate() {
+    const d = Object.fromEntries(new FormData(form));
+    let ok = true;
+    const show = (id, msg) => { setErr(id, msg); if (msg) ok = false; };
+    show('name', (!d.name || d.name.trim().length < 2) ? 'Nombre mínimo 2 caracteres.' : '');
+    show('email', (!d.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) ? 'Email inválido.' : '');
+    show('guests', !d.guests ? 'Selecciona huéspedes.' : '');
+    show('checkin', !d.checkin ? 'Selecciona check-in.' : (d.checkin < today ? 'Fecha pasada.' : ''));
+    let coMsg = '';
+    if (!d.checkout) coMsg = 'Selecciona check-out.';
+    else if (d.checkin && !(d.checkout > d.checkin)) coMsg = 'Check-out debe ser posterior.';
+    show('checkout', coMsg);
+    return ok;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+    submit.disabled = true; submit.textContent = 'Enviando…';
+    const d = Object.fromEntries(new FormData(form));
+    const payload = {
+      nombre: d.name.trim(), email: d.email.trim(),
+      telefono: (d.phone || '').trim(), huespedes: Number(d.guests),
+      checkin: d.checkin, checkout: d.checkout, mensaje: (d.message || '').trim()
+    };
+    try {
+      const res = await fetch(apiBase + '/api/reservas', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 201 && json.ok) {
+        form.reset(); success.classList.add('show');
+        setTimeout(() => success.classList.remove('show'), 6000);
+      } else if (res.status === 400 && json.errors) {
+        Object.keys(json.errors).forEach(k => {
+          const map = { nombre: 'name', email: 'email', telefono: 'phone', huespedes: 'guests', checkin: 'checkin', checkout: 'checkout' };
+          if (map[k]) setErr(map[k], (json.errors[k] || []).join(' '));
+        });
+      } else { throw new Error(); }
+    } catch {
+      alert('No pudimos enviar la solicitud. Intenta de nuevo.');
+    } finally {
+      submit.disabled = false; submit.textContent = 'Enviar solicitud';
+    }
+  });
+</script>

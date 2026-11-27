@@ -1,0 +1,35 @@
+---
+const { lat = -26.1333, lng = -65.9667, title = 'Cabaña Mirador del Bosque' } = Astro.props;
+---
+<section id="location" class="section">
+  <div class="container">
+    <h2 class="section__title">Ubicación</h2>
+    <p class="section__lead">En plena montaña, a 10 minutos del pueblo y con acceso por ruta pavimentada.</p>
+    <div class="location">
+      <div class="location__map">
+        <iframe title="Mapa de la cabaña" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src={`https://www.google.com/maps?q=${lat},${lng}&output=embed`}></iframe>
+      </div>
+      <div class="location__info">
+        <div class="card">
+          <h3>Cómo llegar</h3>
+          <p>Ruta 40, km 124. Desde el pueblo, tomar el camino de ripio señalizado (5 km).</p>
+        </div>
+        <div class="card">
+          <h3>Distancias</h3>
+          <p>Pueblo: 10 min · Mirador: 5 min · Sendero al lago: 15 min · Ciudad: 2 h.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .location { display: grid; gap: var(--space-6); }
+  .location__map { aspect-ratio: 16/9; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--color-border); }
+  .location__map iframe { width: 100%; height: 100%; border: 0; }
+  .location__info { display: grid; gap: var(--space-4); }
+  .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-sm); }
+  .card h3 { font-size: var(--text-lg); color: var(--color-primary-dark); }
+  @media (min-width: 1024px) { .location { grid-template-columns: 2fr 1fr; } }
+</style>

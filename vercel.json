@@ -1,8 +1,8 @@
 {
-  "version": 2,
-  "name": "cabana-mirador-del-bosque",
-  "builds": [{ "src": "cabana-rural.html", "use": "@vercel/static" }],
-  "routes": [{ "src": "/(.*)", "dest": "/cabana-rural.html" }],
+  "buildCommand": "cd frontend && npm ci && npm run build",
+  "installCommand": "cd frontend && npm ci",
+  "outputDirectory": "frontend/dist",
+  "framework": "astro",
   "headers": [
     {
       "source": "/(.*)",

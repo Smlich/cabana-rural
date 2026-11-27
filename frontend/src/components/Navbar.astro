@@ -1,0 +1,33 @@
+---
+const { ctaLabel = 'Reservar' } = Astro.props;
+---
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a class="navbar__brand" href="/">Mirador del Bosque</a>
+    <nav aria-label="Principal">
+      <ul class="navbar__menu">
+        <li><a href="#about">La cabaña</a></li>
+        <li><a href="#gallery">Galería</a></li>
+        <li><a href="#experiences">Experiencias</a></li>
+        <li><a href="#location">Ubicación</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="#booking">{ctaLabel}</a>
+  </div>
+</header>
+
+<style>
+  .navbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250,246,240,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .navbar__inner { display: flex; align-items: center; justify-content: space-between; padding-block: var(--space-4); gap: var(--space-4); }
+  .navbar__brand { font-family: var(--font-heading); font-weight: 700; color: var(--color-primary-dark); font-size: var(--text-lg); }
+  .navbar__menu { display: flex; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+  .navbar__menu a { color: var(--color-text-muted); font-size: var(--text-sm); }
+  .navbar__menu a:hover { color: var(--color-primary); }
+  @media (max-width: 767px) {
+    .navbar__menu { display: none; }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+const items = [
+  { caption: 'Vista panorámica desde la terraza', emoji: '🏔️', bg: 'linear-gradient(135deg,#8a6a45,#5a3e2b)' },
+  { caption: 'Sala con chimenea de piedra', emoji: '🔥', bg: 'linear-gradient(135deg,#6b8a5a,#3b5a2d)' },
+  { caption: 'Dormitorio principal', emoji: '🛏️', bg: 'linear-gradient(135deg,#a67c52,#6b4a2f)' },
+  { caption: 'Cocina equipada', emoji: '🍳', bg: 'linear-gradient(135deg,#5a7a8a,#2e4a5a)' },
+  { caption: 'Senderos entre pinos', emoji: '🌲', bg: 'linear-gradient(135deg,#c9a06b,#8a6a3a)' },
+  { caption: 'Terraza al atardecer', emoji: '🌅', bg: 'linear-gradient(135deg,#7a6a5a,#4a3a2a)' },
+  { caption: 'Baño con agua caliente', emoji: '🛁', bg: 'linear-gradient(135deg,#9a8a6a,#5a4a3a)' },
+  { caption: 'Cielo estrellado', emoji: '✨', bg: 'linear-gradient(135deg,#6a7a5a,#3a4a2a)' },
+];
+---
+<section id="gallery" class="section">
+  <div class="container">
+    <h2 class="section__title">Galería</h2>
+    <p class="section__lead">Un vistazo a los espacios y paisajes que te esperan.</p>
+    <div class="gallery">
+      {items.map(it => (
+        <button class="gallery__item" style={`background:${it.bg}`} aria-label={it.caption} data-caption={it.caption}>
+          <span aria-hidden="true">{it.emoji}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+  .gallery__item { aspect-ratio: 1; border: 0; border-radius: var(--radius-md); cursor: pointer; display: grid; place-items: center; font-size: var(--text-3xl); color: #fff; }
+  .gallery__item:focus { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+  @media (max-width: 1023px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 767px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+</style>

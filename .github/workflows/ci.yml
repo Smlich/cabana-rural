@@ -8,20 +8,28 @@ on:
 
 jobs:
   frontend-check:
-    name: Frontend checks
+    name: Frontend checks (Astro)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
-      - name: Validate HTML
-        run: |
-          if [ -f cabana-rural.html ]; then echo "HTML presente"; fi
-      - name: Lint (opcional)
-        run: echo "Añadir eslint/htmlhint cuando exista package.json"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      # - run: npx astro check
 
   backend-check:
-    name: Backend checks
+    name: Backend checks (Node/Express)
     runs-on: ubuntu-latest
-    working-directory: backend
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,4 +40,12 @@ jobs:
       - run: npm ci
       - run: npm run lint --if-present
       - run: npm test --if-present
-      - run: node -e "require('./index.js')" 2>&1 | head -5 || true
+      - run: node --check index.js
+      - name: Smoke health check
+        run: |
+          rm -f /tmp/ci-reservas.db
+          DB_PATH=/tmp/ci-reservas.db node index.js &
+          SERVER_PID=$!
+          sleep 2
+          curl -fsS http://localhost:3000/health
+          kill $SERVER_PID || true

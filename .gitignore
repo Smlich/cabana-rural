@@ -6,6 +6,7 @@ node_modules/
 backend/data/*.db
 backend/data/*.db-*
 dist/
+.astro/
 build/
 .DS_Store
 Thumbs.db
@@ -13,3 +14,8 @@ Thumbs.db
 coverage/
 .vercel
 .netlify
+
+# Agent/tooling config
+.agents/
+.claude/
+frontend/.vscode/

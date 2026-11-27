@@ -12,6 +12,8 @@ services:
       mountPath: /data
       sizeGB: 1
     envVars:
+      - key: NODE_VERSION
+        value: 20
       - key: NODE_ENV
         value: staging
       - key: PORT
@@ -20,6 +22,8 @@ services:
         value: /data/reservas.db
       - key: CORS_ORIGIN
         value: https://staging.miradordelbosque.com
+      - key: ADMIN_TOKEN
+        sync: false
 
   - type: web
     name: cabana-api-prod
@@ -34,6 +38,8 @@ services:
       mountPath: /data
       sizeGB: 1
     envVars:
+      - key: NODE_VERSION
+        value: 20
       - key: NODE_ENV
         value: production
       - key: PORT
@@ -42,3 +48,5 @@ services:
         value: /data/reservas.db
       - key: CORS_ORIGIN
         value: https://miradordelbosque.com
+      - key: ADMIN_TOKEN
+        sync: false

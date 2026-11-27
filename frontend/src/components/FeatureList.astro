@@ -1,0 +1,40 @@
+---
+const features = [
+  { icon: '🏠', title: '85 m²', text: 'Para hasta 6 huéspedes' },
+  { icon: '🛏️', title: '2 dormitorios', text: 'Más loft para los más chicos' },
+  { icon: '🍳', title: 'Cocina equipada', text: 'Heladera, horno, vajilla' },
+  { icon: '🛁', title: 'Baño completo', text: 'Agua caliente y toallas' },
+  { icon: '📶', title: 'Wi-Fi', text: 'Conexión estable' },
+  { icon: '🚗', title: 'Estacionamiento', text: 'Privado y techado' },
+];
+---
+<section id="about" class="section">
+  <div class="container">
+    <h2 class="section__title">Sobre la cabaña</h2>
+    <p class="section__lead">Un espacio cálido y acogedor, pensado para desconectar y reconectar con la naturaleza.</p>
+    <div class="features">
+      {features.map(f => (
+        <div class="feature">
+          <span class="feature__icon" aria-hidden="true">{f.icon}</span>
+          <div>
+            <strong class="feature__title">{f.title}</strong>
+            <p class="feature__text">{f.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section { padding-block: var(--space-24); }
+  .section__title { font-size: var(--text-3xl); }
+  .section__lead { color: var(--color-text-muted); max-width: 60ch; margin-bottom: var(--space-12); }
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
+  .feature { display: flex; gap: var(--space-4); align-items: flex-start; }
+  .feature__icon { font-size: var(--text-2xl); }
+  .feature__title { display: block; color: var(--color-primary-dark); }
+  .feature__text { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+  @media (min-width: 768px) { .features { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .features { grid-template-columns: repeat(3, 1fr); } }
+</style>

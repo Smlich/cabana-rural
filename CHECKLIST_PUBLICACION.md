@@ -3,10 +3,10 @@
 ## Pre-publicación (staging)
 - [ ] Repo git creado y push a `develop`.
 - [ ] CI verde en PR (lint + tests + build).
-- [ ] Frontend desplegado en staging (Vercel/Netlify preview).
+- [ ] Frontend Astro desplegado en staging (Vercel/Netlify preview) con PUBLIC_API_URL (staging).
 - [ ] Backend desplegado en staging con disco persistente.
 - [ ] Variables de entorno configuradas (staging).
-- [ ] Formulario conectado a POST /api/reservas (staging) y probado (FM-01..FM-08).
+- [ ] Formulario Astro conectado a POST /api/reservas (staging) y probado (payload nombre/email/telefono/huespedes/checkin/checkout/mensaje).
 - [ ] CORS configurado para dominio staging.
 - [ ] Health check backend OK (`/health`).
 - [ ] Lighthouse staging: Perf ≥ 80, A11y ≥ 90, BP ≥ 90, SEO ≥ 90.

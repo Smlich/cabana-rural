@@ -1,0 +1,20 @@
+---
+const { title, description, icon = '✨' } = Astro.props;
+---
+<article class="experience-card">
+  <div class="experience-card__icon" aria-hidden="true">{icon}</div>
+  <h3 class="experience-card__title">{title}</h3>
+  <p class="experience-card__desc">{description}</p>
+</article>
+
+<style>
+  .experience-card {
+    background: var(--color-surface); border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg); padding: var(--space-6);
+    box-shadow: var(--shadow-sm); transition: box-shadow .2s, transform .2s;
+  }
+  .experience-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .experience-card__icon { font-size: var(--text-3xl); margin-bottom: var(--space-3); }
+  .experience-card__title { font-size: var(--text-xl); color: var(--color-primary-dark); }
+  .experience-card__desc { color: var(--color-text-muted); font-size: var(--text-sm); margin: 0; }
+</style>

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import FeatureList from '../components/FeatureList.astro';
+import Gallery from '../components/Gallery.astro';
+import ExperienceCard from '../components/ExperienceCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import LocationMap from '../components/LocationMap.astro';
+import BookingForm from '../components/BookingForm.astro';
+import Footer from '../components/Footer.astro';
+
+const experiences = [
+  { icon: '🥾', title: 'Senderismo', description: 'Senderos señalizados a pasos de la puerta.' },
+  { icon: '🍷', title: 'Enoturismo', description: 'Visitas a bodegas y degustaciones en Cafayate.' },
+  { icon: '🌅', title: 'Miradores', description: 'Vistas panorámicas de los Valles Calchaquíes.' },
+];
+const testimonials = [
+  { quote: 'Un refugio perfecto para desconectar. La chimenea y las vistas son inolvidables.', author: 'María y Juan', rating: 5 },
+  { quote: 'Ideal para familias. Los chicos amaron los senderos y la parrilla.', author: 'Familia Gómez', rating: 5 },
+  { quote: 'Atención impecable y ubicación privilegiada. Volveremos.', author: 'Lucas R.', rating: 4 },
+];
+---
+<BaseLayout title="Cabaña Mirador del Bosque — Cafayate" description="Cabaña rural en Cafayate con vistas panorámicas, chimenea y senderismo. Reserva tu escapada.">
+  <Navbar />
+  <Hero />
+  <FeatureList />
+  <Gallery />
+  <section id="experiences" class="section">
+    <div class="container">
+      <h2 class="section__title">Experiencias</h2>
+      <p class="section__lead">Todo lo que puedes vivir alrededor de la cabaña.</p>
+      <div class="exp-grid">
+        {experiences.map(e => <ExperienceCard title={e.title} description={e.description} icon={e.icon} />)}
+      </div>
+    </div>
+  </section>
+  <section id="testimonials" class="section section--alt">
+    <div class="container">
+      <h2 class="section__title">Testimonios</h2>
+      <p class="section__lead">Lo que dicen nuestros huéspedes.</p>
+      <div class="test-grid">
+        {testimonials.map(t => <TestimonialCard quote={t.quote} author={t.author} rating={t.rating} />)}
+      </div>
+    </div>
+  </section>
+  <LocationMap lat={-26.1333} lng={-65.9667} />
+  <BookingForm />
+  <Footer />
+</BaseLayout>
+
+<style is:global>
+  .section { padding-block: var(--space-24); }
+  .section--alt { background: var(--color-bg-alt); }
+  .section__title { font-size: var(--text-3xl); }
+  .section__lead { color: var(--color-text-muted); max-width: 60ch; margin-bottom: var(--space-12); }
+  .exp-grid, .test-grid { display: grid; gap: var(--space-6); }
+  .exp-grid { grid-template-columns: repeat(1, 1fr); }
+  .test-grid { grid-template-columns: repeat(1, 1fr); }
+  @media (min-width: 768px) {
+    .exp-grid { grid-template-columns: repeat(3, 1fr); }
+    .test-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); font-weight: 600; border: 0; cursor: pointer; border-radius: var(--radius-md); transition: background .15s, transform .15s; text-decoration: none; }
+  .btn--primary { background: var(--color-primary); color: #fff; }
+  .btn--primary:hover { background: var(--color-primary-light); transform: translateY(-1px); }
+  .btn--sm { padding: 8px 16px; font-size: var(--text-sm); }
+  .btn--lg { padding: 12px 24px; font-size: var(--text-base); }
+  .btn--md { padding: 10px 20px; font-size: var(--text-base); }
+</style>

@@ -1,0 +1,39 @@
+---
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <h4>Mirador del Bosque</h4>
+      <p>Cabaña rural en Cafayate. Escapadas para parejas y familias.</p>
+      <p>📞 +54 9 11 5555-0000 · ✉️ reservas@miradordelbosque.example</p>
+    </div>
+    <div>
+      <h4>Enlaces</h4>
+      <p><a href="#about">La cabaña</a></p>
+      <p><a href="#gallery">Galería</a></p>
+      <p><a href="#booking">Reservar</a></p>
+    </div>
+    <div>
+      <h4>Explorar</h4>
+      <p><a href="#experiences">Experiencias</a></p>
+      <p><a href="#location">Ubicación</a></p>
+      <p><a href="#testimonials">Testimonios</a></p>
+    </div>
+    <div>
+      <h4>Síguenos</h4>
+      <p><a href="#">Instagram</a></p>
+      <p><a href="#">Facebook</a></p>
+    </div>
+  </div>
+  <div class="container footer__copy">© 2026 Cabaña Mirador del Bosque. Todos los derechos reservados.</div>
+</footer>
+
+<style>
+  .footer { background: var(--color-primary-dark); color: #e8dcc8; padding-block: var(--space-16); margin-top: var(--space-24); }
+  .footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: var(--space-8); }
+  .footer h4 { color: #fff; font-size: var(--text-base); }
+  .footer a { color: var(--color-accent); }
+  .footer p { margin: var(--space-1) 0; font-size: var(--text-sm); }
+  .footer__copy { text-align: center; margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid rgba(255,255,255,.15); font-size: var(--text-xs); opacity: .8; }
+  @media (max-width: 767px) { .footer__grid { grid-template-columns: 1fr; } }
+</style>

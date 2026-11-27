@@ -1,0 +1,22 @@
+---
+const { title = 'Despierta entre montañas, viñedos y silencio.', subtitle = 'Cabaña rural en Cafayate. Vistas panorámicas, chimenea y senderos a pasos de la puerta.', ctaLabel = 'Reservar ahora', ctaHref = '#booking' } = Astro.props;
+---
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__overlay" aria-hidden="true"></div>
+  <div class="container hero__content">
+    <h1 class="hero__title">{title}</h1>
+    <p class="hero__subtitle">{subtitle}</p>
+    <a class="btn btn--primary btn--lg" href={ctaHref}>{ctaLabel}</a>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; min-height: 88vh; display: flex; align-items: center; color: #fff; overflow: hidden; }
+  .hero__bg { position: absolute; inset: 0; background: linear-gradient(135deg, #6B3410, #2C2416); }
+  .hero__overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(44,36,22,.35), rgba(44,36,22,.75)); }
+  .hero__content { position: relative; z-index: 2; padding-block: var(--space-24); }
+  .hero__title { color: #fff; font-size: var(--text-4xl); line-height: 1.1; max-width: 18ch; }
+  .hero__subtitle { color: rgba(255,255,255,.92); font-size: var(--text-lg); max-width: 52ch; margin-bottom: var(--space-8); }
+  @media (min-width: 1024px) { .hero__title { font-size: var(--text-5xl); } }
+</style>
