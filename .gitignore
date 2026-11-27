@@ -1,0 +1,15 @@
+# .gitignore (raíz del proyecto)
+node_modules/
+.env
+.env.local
+.env.*.local
+backend/data/*.db
+backend/data/*.db-*
+dist/
+build/
+.DS_Store
+Thumbs.db
+*.log
+coverage/
+.vercel
+.netlify

@@ -1,0 +1,30 @@
+name: Deploy Staging
+
+on:
+  push:
+    branches: [develop]
+
+jobs:
+  deploy-frontend-staging:
+    name: Frontend → Vercel (staging/preview)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: '--prod=false'   # preview (staging)
+      # Alternativa Netlify: usar netlify/actions/cli con --alias=staging
+
+  deploy-backend-staging:
+    name: Backend → Render (staging)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render deploy (staging service)
+        run: |
+          curl -s -X POST "https://api.render.com/v1/services/${{ secrets.RENDER_STAGING_SERVICE_ID }}/deploys" \
+            -H "Authorization: Bearer ${{ secrets.RENDER_API_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d '{"clearCache":"do_not_clear"}'

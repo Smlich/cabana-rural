@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: cabana-api-staging
+    env: node
+    region: oregon
+    plan: starter
+    buildCommand: cd backend && npm ci
+    startCommand: cd backend && npm start
+    healthCheckPath: /health
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: staging
+      - key: PORT
+        value: 10000
+      - key: DB_PATH
+        value: /data/reservas.db
+      - key: CORS_ORIGIN
+        value: https://staging.miradordelbosque.com
+
+  - type: web
+    name: cabana-api-prod
+    env: node
+    region: oregon
+    plan: starter
+    buildCommand: cd backend && npm ci
+    startCommand: cd backend && npm start
+    healthCheckPath: /health
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DB_PATH
+        value: /data/reservas.db
+      - key: CORS_ORIGIN
+        value: https://miradordelbosque.com

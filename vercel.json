@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "name": "cabana-mirador-del-bosque",
+  "builds": [{ "src": "cabana-rural.html", "use": "@vercel/static" }],
+  "routes": [{ "src": "/(.*)", "dest": "/cabana-rural.html" }],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}
